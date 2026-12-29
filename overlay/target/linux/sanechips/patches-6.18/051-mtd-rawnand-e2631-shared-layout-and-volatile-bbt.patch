@@ -94,7 +94,7 @@ creating a flash BBT or consuming OOB marker bytes.
 +{
 +	struct denali_chip *dchip = to_denali_chip(mtd_to_nand(mtd));
 +
-+	if (offs < 0x03f00000 || offs >= 0x06e00000)
++	if (offs < 0x03c00000 || offs >= 0x06b00000)
 +		return -EOPNOTSUPP;
 +	return dchip->markbad(mtd, offs);
 +}

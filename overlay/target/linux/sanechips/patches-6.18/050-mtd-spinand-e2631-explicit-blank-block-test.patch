@@ -41,7 +41,7 @@ Link: https://github.com/Zlion-Y/zte-e2631-openwrt/pull/21
 +	operation = cmd == E2631_TEST_BLANK_BLOCK ? master->_test_blank_userdata_block :
 +		    master->_recover_userdata_block;
 +	if (!operation || mtd->parent != master ||
- 	    strcmp(mtd->name, "userdata") || mtd->part.offset != 0x03f00000 ||
+ 	    strcmp(mtd->name, "userdata") || mtd->part.offset != 0x03c00000 ||
  	    mtd->size != 0x02f00000 || mtd->erasesize != 0x20000)
  		return -EOPNOTSUPP;
  	if (copy_from_user(&req, arg, sizeof(req)))
@@ -113,7 +113,7 @@ Link: https://github.com/Zlion-Y/zte-e2631-openwrt/pull/21
 +
 +	return !of_property_read_u32_array(mtd_get_of_node(mtd),
 +					   "zte,volatile-bad-block-range", range, 2) &&
-+	       range[0] == 0x03f00000 && range[1] == 0x02f00000 &&
++	       range[0] == 0x03c00000 && range[1] == 0x02f00000 &&
 +	       ofs >= range[0] && ofs < (loff_t)range[0] + range[1] &&
 +	       ofs < mtd->size && !(ofs % 0x20000) &&
 +	       mtd->erasesize == 0x20000 && mtd->writesize == 2048 &&
@@ -129,7 +129,7 @@ Link: https://github.com/Zlion-Y/zte-e2631-openwrt/pull/21
 -	int ret = -EPERM;
 -
 -	if (of_property_read_u32_array(mtd_get_of_node(mtd), "zte,volatile-bad-block-range", range, 2) ||
--	    range[0] != 0x03f00000 || range[1] != 0x02f00000 || ofs < range[0] ||
+-	    range[0] != 0x03c00000 || range[1] != 0x02f00000 || ofs < range[0] ||
 -	    ofs >= (loff_t)range[0] + range[1] || ofs % 0x20000 ||
 -	    mtd->erasesize != 0x20000 || mtd->writesize != 2048 ||
 -	    (mtd->oobsize != 64 && mtd->oobsize != 128) || ofs >= mtd->size)
