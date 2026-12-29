@@ -95,7 +95,7 @@ e2631_userdata_preinit() {
 	# the declared window must sit behind both 28 MiB image slots - anything
 	# else is a partition-table change we did not sanction, and the safest
 	# answer is to not touch it
-	[ "$off" -eq $((0x3f00000)) ] || return 0   # 0x3f00000: end of slot B
+	[ "$off" -eq $((0x3c00000)) ] || return 0   # 0x3c00000: end of slot B
 	[ "$size" -eq $((0x2f00000)) ] || return 0
 	policy=$(e2631_extroot_policy) || return 0
 	if [ "$policy" = configured ]; then
