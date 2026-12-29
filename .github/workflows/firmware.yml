@@ -16,7 +16,7 @@ jobs:
       E2631_TREE: ${{ github.workspace }}/../openwrt
       E2631_OUT: ${{ github.workspace }}/../out
       E2631_VERSION: OpenWrt v1.9.1-e2633adap
-      E2631_TEMPLATE: seed/vendor-verhdr-6b3.bin
+      E2631_TEMPLATE: ${{ github.workspace }}/seed/vendor-verhdr-6b3.bin
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
