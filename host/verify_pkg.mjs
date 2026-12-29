@@ -65,7 +65,7 @@ ok('bootloader is not touched (hdr+0x8c == 0)', rd(h, 0x8c) === 0);
 ok('integrity byte (hdr+0xb8) is 0, as the vendor switch path requires', rd(h, 0xb8) === 0);
 
 const slotA = rd(h, 0x4c), spanA = rd(h, 0x50), slotB = rd(h, 0x5c), spanB = rd(h, 0x60);
-ok('slot table is the E2631 pair', slotA === 0x700000 && slotB === 0x2300000 && spanA === 0x1c00000 && spanB === 0x1c00000,
+ok('slot table is the E2631 pair', slotA === 0x700000 && slotB === 0x2000000 && spanA === 0x1c00000 && spanB === 0x1c00000,
   `${hx(slotA)}/${hx(spanA)} ${hx(slotB)}/${hx(spanB)}`);
 ok('body fits one slot, leaving room for its own header block', b.length - BODY + BLOCK <= spanA,
   `body ${hx(b.length - BODY)} of ${hx(spanA)} (needs a 128K block for the version header)`);
@@ -122,7 +122,7 @@ if (dtsPath) {
     const m = new RegExp(`label = "${label}";[\\s\\S]*?reg = <0x([0-9a-fA-F]+)\\s+0x([0-9a-fA-F]+)>`).exec(t);
     return m ? { off: parseInt(m[1], 16), len: parseInt(m[2], 16) } : null;
   };
-  const SLOT1 = 0x2300000;
+  const SLOT1 = 0x2000000;
   const rf = grab('rootfs'), hd = grab('slot1-header'), dt = grab('rootfs_data'), sl = grab('slot1');
   // Measured on the first boot of our own image: ofpart's squashfs split turns the
   // tail of the "rootfs" partition into a second partition named "rootfs_data", and

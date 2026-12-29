@@ -27,8 +27,8 @@ console.log('\n--- known-value scan (LE u32) ---');
 const KNOWN = [
   [0x33FDCC, 'kernel segment size (7B5/8B8)'], [0x340000, 'kernel1 part size'], [0x234, 'data_off kernel'],
   [0x340214, 'data_off rootfs'], [0x1100000, 'rootfs seg 6B5'], [0x1220000, 'rootfs seg 7B5/8B8'],
-  [0x700000, 'slotA base'], [0x2300000, 'slotB base'], [0x1C00000, 'slot span'], [0x3F00000, 'slotB end'],
-  [0x1351, 'upgradeKey1'], [0x5211, 'upgradeKey2'], [0x10, 'serial 7B5'], [0x0f, 'serial 6B5'],
+  [0x700000, 'slotA base'], [0x2000000, 'slotB base'], [0x1C00000, 'slot span'], [0x3C00000, 'slotB end'],
+  [0x238, 'upgradeKey1'], [0x2e, 'upgradeKey2'], [0x10, 'serial 7B5'], [0x0f, 'serial 6B5'],
   [0xA40000, 'slotA rootfs abs'], [0x1C60000, 'slotA header abs'], [0x10000, 'block align'], [0x20000, 'erase 128k'],
   [0x0A40000, 'alt'], [0x6E00000, 'UNIFIED'], [0x6F00000, 'UUPlugin'],
 ];
