@@ -26,15 +26,15 @@ const crc = (b) => zlib.crc32(b) >>> 0;
 const hdr = Buffer.alloc(0x200);
 const put = (o, v) => hdr.writeUInt32LE(v >>> 0, o);
 const str = (o, s) => hdr.write(s, o, s.length, 'latin1');
-put(0x08, 0x1351); put(0x0c, 0x5211);
+put(0x08, 0x238); put(0x0c, 0x2e);
 str(0x10, 'OpenWrt-FIXTURE');
 str(0x6c, 'ZXHN E2631 V1.0.0');
 str(0xa8, '20261013000000');
 str(0x110, 'V1.0.0');
 hdr.set(Buffer.from('333333336666666699999999cccccccc', 'hex'), 0xf4);
 put(0x4c, 0x00700000); put(0x50, 0x01c00000);
-put(0x5c, 0x02300000); put(0x60, 0x01c00000);
-[0x00700000, 0x02300000, 0x02300000, 0x03f00000].forEach((v, i) => put(0x1e0 + i * 4, v));
+put(0x5c, 0x02000000); put(0x60, 0x01c00000);
+[0x00700000, 0x02000000, 0x02000000, 0x03c00000].forEach((v, i) => put(0x1e0 + i * 4, v));
 put(0xa4, crc(hdr.subarray(0, 0xa4)));
 put(0x1fc, crc(hdr.subarray(0, 0x1fc)));
 fs.writeFileSync(f('template.bin'), Buffer.concat([

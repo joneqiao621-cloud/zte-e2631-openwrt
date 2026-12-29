@@ -6,8 +6,8 @@ const [address, originalPath, currentPath] = process.argv.slice(2);
 const block = Number.parseInt(address, 16);
 const page = 2048;
 const pages = 64;
-const start = 0x03f00000;
-const end = 0x06e00000;
+const start = 0x03c00000;
+const end = 0x06b00000;
 
 function refuse(reason) {
   console.error(reason);
