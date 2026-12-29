@@ -48,7 +48,7 @@ off=$(cat "$base/offset") || die_noformat "cannot read $base/offset"
 size=$(cat "$base/size") || die_noformat "cannot read $base/size"
 
 # 2. it must be the 47 MiB window directly behind both image slots
-[ "$off" -eq $((0x3f00000)) ] || die_noformat "mtd$idx starts at $off, expected 0x3f00000"
+[ "$off" -eq $((0x3c00000)) ] || die_noformat "mtd$idx starts at $off, expected 0x3c00000"
 [ "$size" -eq $((0x2f00000)) ] || die_noformat "mtd$idx size is $size, expected 47 MiB"
 
 if [ "$MODE" != "--plan" ]; then
