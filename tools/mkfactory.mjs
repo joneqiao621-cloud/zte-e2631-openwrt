@@ -164,6 +164,8 @@ function assemble(hdr, kernelBuf, rootfsBuf, opts = {}) {
   w('bodySize', full.length);
   w('kSize', kExtent); w('kFileOff', OUTER + VER_HDR + MARKER); w('kCrc', crc32(body.subarray(MARKER, MARKER + kExtent)));
   w('rSize', rCrcLen); w('rFileOff', OUTER + VER_HDR + rFileBase); w('rCrc', crc32(rpad.subarray(0, rCrcLen)));
+  // E2633 slot geometry: template carries E2631 slotB base 0x2300000; E2633 slot1 is 0x2000000 (span 0x1c00000, end 0x3c00000)
+  w('slotABase', 0x700000); w('slotASpan', 0x1c00000); w('slotBBase', 0x2000000); w('slotBSpan', 0x1c00000);
   w('bootIncl', 0); w('ubootCrc', 0);
   hdr.writeUInt32LE(crc32(hdr.subarray(0, M.crc1)) >>> 0, M.crc1);
   if (!opts.keepCrc2) hdr.writeUInt32LE(crc32(hdr.subarray(0, M.crc2)) >>> 0, M.crc2);
