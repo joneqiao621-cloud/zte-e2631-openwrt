@@ -47,7 +47,7 @@ grep -q 'tar-gnu --xattrs.*-C /overlay' "$GATE" &&
 
 # the guarded init itself keeps its own hard checks (double lock)
 INIT="$(dirname "$0")/../overlay/target/linux/sanechips/base-files/sbin/e2631-userdata-init"
-grep -q '0x3f00000' "$INIT" && ok "init still validates the 0x3f00000 window" ||
+grep -q '0x3c00000' "$INIT" && ok "init still validates the 0x3c00000 window" ||
 	bad "init lost the window check"
 grep -q 'already attached to mtd' "$INIT" && ok "init still refuses an attached UBI" ||
 	bad "init lost the attached-UBI refusal"
@@ -58,7 +58,7 @@ run_initializer() (
 	trap 'rm -rf "$fixture"' EXIT
 	mkdir -p "$fixture/sys/class/mtd/mtd10" "$fixture/sys/class/ubi" "$fixture/dev"
 	printf '%s\n' userdata > "$fixture/sys/class/mtd/mtd10/name"
-	printf '%s\n' 66060288 > "$fixture/sys/class/mtd/mtd10/offset"
+	printf '%s\n' 62914560 > "$fixture/sys/class/mtd/mtd10/offset"
 	printf '%s\n' 49283072 > "$fixture/sys/class/mtd/mtd10/size"
 	printf '%s\n' '/dev/root /rom squashfs ro 0 0' > "$fixture/mounts"
 	touch "$fixture/dev/mtd10"
@@ -258,7 +258,7 @@ run_preinit() (
 	}
 	cat() {
 		case "$1" in
-		/sys/class/mtd/mtd10/offset) echo 66060288 ;;
+		/sys/class/mtd/mtd10/offset) echo 62914560 ;;
 		/sys/class/mtd/mtd10/size) echo 49283072 ;;
 		/sys/class/block/mtdblock8/dev) echo 31:8 ;;
 		*) command cat "$@" ;;
