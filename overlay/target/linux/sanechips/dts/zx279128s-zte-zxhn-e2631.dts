@@ -19,8 +19,6 @@
 / {
 	model = "ZTE ZXHN E2631";
 	compatible = "zte,zxhn-e2631", "zte,zx279128s";
-	/* Parallel NAND (bootsel 1), then SPI-NAND (bootsel 3). */
-	zte,boot-nand-controllers = <&e2631_denali &spifc>;
 
 	aliases {
 		ethernet0 = &gmac;
@@ -356,32 +354,10 @@
 	status = "disabled";
 };
 
-&{/soc} {
-	e2631_denali: nand-controller@d80000 {
-		compatible = "zte,zx279128s-denali-e2631";
-		reg = <0x00d80000 0x20>, <0x00d00000 0x800>,
-		      <0x94000040 0x4>, <0x94200008 0x4>;
-		reg-names = "nand_data", "denali_reg", "boot-select", "pinmux";
-		interrupts = <GIC_SPI 20 IRQ_TYPE_LEVEL_HIGH>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-		status = "disabled";
-
-		nand@0 {
-			reg = <0>;
-			label = "denali-nand";
-			nand-bus-width = <8>;
-			nand-ecc-strength = <4>;
-			nand-ecc-step-size = <512>;
-			zte,mtd-layout = <&e2631_mtd_layout>;
-		};
-	};
-};
-
 &spifc {
-	status = "disabled";
+	status = "okay";
 
-	e2631_mtd_layout: flash@0 {
+	flash@0 {
 		compatible = "spi-nand";
 		reg = <0>;
 		spi-max-frequency = <50000000>;
@@ -411,10 +387,10 @@
 			 * from; bases are the two whole-system windows, the
 			 * deltas are inside-slot: rootfs at +0x400000 (forced
 			 * by cspboot's ceil(kSize/erasesize) lookup), the
-			 * version header at +0x1500000.
+			 * version header at +0x1400000.
 			 */
 			zte,slot0 = <0x00700000 0x01c00000>;
-			zte,slot1 = <0x02300000 0x01c00000>;
+			zte,slot1 = <0x02000000 0x01c00000>;
 			zte,fs-delta = <0x00400000>;
 			zte,hdr-delta = <0x01500000>;
 
@@ -448,6 +424,7 @@
 			partition@200000 {
 				label = "wifi";
 				reg = <0x0200000 0x0100000>;
+				read-only;
 			};
 
 			partition@300000 {
@@ -465,8 +442,8 @@
 			/*
 			 * The system lives in two whole-image slots, declared by every
 			 * official upgrade package (header +0x4c/+0x5c) and confirmed by
-			 * /proc/zte/verinfo/versionstates: 0x700000..0x2300000 and
-			 * 0x2300000..0x3f00000, 28 MiB each. Slot 0 keeps the vendor
+			 * /proc/zte/verinfo/versionstates: 0x700000..0x2000000 and
+			 * 0x2000000..0x3c00000, 28 MiB each (E2633-adapted). Slot 0 keeps the vendor
 			 * system; OpenWrt is installed into slot 1, so that
 			 * "e2631-fwslot switch" can boot the vendor side again without
 			 * rewriting a byte of it.
@@ -533,18 +510,18 @@
 
 			partition@2300000 {
 				label = "slot1";
-				reg = <0x02300000 0x01c00000>;
+				reg = <0x02000000 0x01c00000>;
 			};
 
 			partition@2700000 {
 				/* squashfs at its start, overlay after it: see above */
 				label = "rootfs";
-				reg = <0x02700000 0x01100000>;
+				reg = <0x02400000 0x01100000>;
 			};
 
 			partition@3800000 {
 				label = "slot1-header";
-				reg = <0x03800000 0x00020000>;
+				reg = <0x03500000 0x00020000>;
 				read-only;
 			};
 
@@ -553,7 +530,7 @@
 			 * (2026-10-24): every official upgrade package from
 			 * V1.0.0.4B4 (2023) through V1.0.0.8B8 (2026) carries
 			 * the same slot table and the stock upgrader only ever
-			 * erases 0x2300000..0x3f00000; the stock kernel's own
+			 * erases 0x2000000..0x3c00000; the stock kernel's own
 			 * /proc/mtd declares nothing beyond 0x2fc0000; and the
 			 * full programmer dump shows 0x3cc0000..0x72c0000
 			 * erased on this unit (the first used block beyond the
@@ -564,7 +541,7 @@
 			 */
 			partition@3f00000 {
 				label = "userdata";
-				reg = <0x03f00000 0x02f00000>;
+				reg = <0x03c00000 0x02f00000>;
 			};
 
 			/* Vendor plugin area: 0x6e00000..0x7f00000 on this board. Left
