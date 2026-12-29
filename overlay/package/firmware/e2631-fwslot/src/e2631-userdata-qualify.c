@@ -10,7 +10,7 @@
 
 #define E2631_QUALIFY_USERDATA_BLOCK _IOW('M', 0xf2, uint32_t)
 
-enum { USERDATA_START = 0x03f00000, USERDATA_SIZE = 0x02f00000, BLOCK = 0x20000 };
+enum { USERDATA_START = 0x03c00000, USERDATA_SIZE = 0x02f00000, BLOCK = 0x20000 };
 
 int main(int argc, char **argv)
 {

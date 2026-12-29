@@ -24,7 +24,7 @@ static const struct region {
 } regions[] = {
 	{ "slot0",    0x00700000, 0x01c00000 },
 	{ "slot1",    0x02000000, 0x01c00000 },
-	{ "userdata", 0x03f00000, 0x02f00000 },
+	{ "userdata", 0x03c00000, 0x02f00000 },
 };
 
 struct flash {
