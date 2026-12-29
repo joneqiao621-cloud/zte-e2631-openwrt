@@ -364,7 +364,7 @@
 		spi-rx-bus-width = <2>;
 		spi-tx-bus-width = <1>;
 		/* Keep any newly failed userdata blocks in the RAM table only. */
-		zte,volatile-bad-block-range = <0x03f00000 0x02f00000>;
+		zte,volatile-bad-block-range = <0x03c00000 0x02f00000>;
 
 		/* HYF1GQ4UTACAE: 128 MiB, 2 KiB pages, 128 KiB erase blocks */
 		partitions {
@@ -508,18 +508,18 @@
 				reg = <0x00700000 0x01c00000>;
 			};
 
-			partition@2300000 {
+			partition@2000000 {
 				label = "slot1";
 				reg = <0x02000000 0x01c00000>;
 			};
 
-			partition@2700000 {
+			partition@2400000 {
 				/* squashfs at its start, overlay after it: see above */
 				label = "rootfs";
 				reg = <0x02400000 0x01100000>;
 			};
 
-			partition@3800000 {
+			partition@3500000 {
 				label = "slot1-header";
 				reg = <0x03500000 0x00020000>;
 				read-only;
@@ -539,7 +539,7 @@
 			 * /etc/init.d/e2631-userdata only lets a volume that
 			 * already carries a UBIFS superblock take over.
 			 */
-			partition@3f00000 {
+			partition@3c00000 {
 				label = "userdata";
 				reg = <0x03c00000 0x02f00000>;
 			};
